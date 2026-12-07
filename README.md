@@ -11,12 +11,14 @@ Prerequisites: Node.js 18+ or Bun, plus Firebase and Google Cloud projects if yo
 ```bash
 git clone https://github.com/Autonomous-Agentic-Workflows/Website-Builder.git
 cd Website-Builder
-npm install
+npm install --legacy-peer-deps
 cp .env.example .env
 npm run dev
 ```
 
-`npm run dev` starts the Vite dev server. `package.json` also defines `build`, `preview`, and `test`.
+This repo keeps `bun.lock` but not `package-lock.json`; plain `npm install` can fail on current dependencies, so use `--legacy-peer-deps` with npm. If you use [Bun](https://bun.sh), `bun install` works too.
+
+`npm run dev` starts the Vite dev server on port 3000. `package.json` also defines `build`, `preview`, and `test`.
 
 ## Configuration
 
@@ -24,10 +26,10 @@ Copy `.env.example` and set the variable **names** below. Never commit the value
 
 | Name | Purpose |
 | --- | --- |
-| `GEMINI_API_KEY` | Google Gemini API key for the in-app assistant (`services/geminiService.ts`). |
+| `GEMINI_API_KEY` | Google Gemini API key for the in-app assistant. Vite exposes it to the app as `process.env.API_KEY` (`services/geminiService.ts`, `vite.config.ts`). |
 | `GOOGLE_MAPS_PLATFORM_KEY` | Google Maps Platform key for the service-area map. |
 
-Firebase web credentials are read from `firebase-applet-config.json`. Keep production secrets out of git if that file is ever populated with real values. Firestore rules live in `firestore.rules` and should be applied in the Firebase console or with the Firebase CLI.
+Firebase web credentials are read from `firebase-applet-config.json` (including the OAuth client id used by Google Workspace). Replace that file with your own Firebase project config for non-demo deployments; do not paste live keys into this README. Firestore rules live in `firestore.rules` and should be applied in the Firebase console or with the Firebase CLI.
 
 For Google Workspace features (`services/googleWorkspace.ts`), enable the Drive, Sheets, Gmail, Calendar, and Tasks APIs in Google Cloud and configure an OAuth consent screen. Restrict Maps and Gemini keys to your dev and production origins, and set budget alerts on the Google Cloud project.
 
@@ -68,6 +70,7 @@ The npm package name in `package.json` is still `lumina-festival`; that does not
 ## Contributing and testing
 
 ```bash
+npm install --legacy-peer-deps
 npm test
 npm run build
 ```
