@@ -274,7 +274,7 @@ const AppContent: React.FC = () => {
           {/* Official 208 Logo Emblem Badge */}
           <div className="relative w-12 h-10 md:w-14 md:h-11 rounded-xl bg-white/95 p-1 border border-slate-700/80 group-hover:border-[#38bdf8] group-hover:shadow-[0_0_15px_rgba(56,189,248,0.35)] transition-all duration-300 flex items-center justify-center overflow-hidden shadow-md">
             <img 
-              src="/208logo.svg" 
+              src="208logo.svg"
               alt="208 Fence and Gate Logo" 
               className="w-full h-full object-contain"
             />
@@ -415,7 +415,7 @@ const AppContent: React.FC = () => {
             {/* Official Logo on Mobile Menu Header */}
             <div className="w-28 h-auto p-2 bg-white/95 rounded-2xl shadow-xl border border-slate-700/50 mb-1">
               <img 
-                src="/208logo.svg" 
+                src="208logo.svg"
                 alt="208 Fence & Gate Logo" 
                 className="w-full h-auto object-contain" 
               />
@@ -551,7 +551,7 @@ const AppContent: React.FC = () => {
           >
             <div className="w-32 md:w-44 p-2 bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-slate-700/60 hover:scale-105 transition-all duration-300 group cursor-pointer mb-4">
               <img 
-                src="/208logo.svg" 
+                src="208logo.svg"
                 alt="208 Fence and Gate" 
                 className="w-full h-auto object-contain drop-shadow-md"
               />
@@ -1188,7 +1188,7 @@ const AppContent: React.FC = () => {
             <div className="flex items-center gap-3.5 mb-4">
               <div className="w-24 h-auto p-1.5 bg-white/95 rounded-xl border border-slate-700/60 shadow-md flex items-center justify-center">
                 <img 
-                  src="/208logo.svg" 
+                  src="208logo.svg"
                   alt="208 Fence & Gate Logo" 
                   className="w-full h-auto object-contain" 
                 />

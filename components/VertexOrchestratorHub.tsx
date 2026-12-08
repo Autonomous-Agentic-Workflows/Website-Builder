@@ -274,7 +274,7 @@ const VertexOrchestratorHub: React.FC = () => {
               boxShadow: `0 0 30px ${CYAN}22, 0 0 60px ${EMERALD}11`
             }}
           >
-            <img src="/vertex-logo.svg" alt="Vertex Orchestrator" className="w-12 h-12 object-contain" />
+            <img src="vertex-logo.svg" alt="Vertex Orchestrator" className="w-12 h-12 object-contain" />
           </div>
 
           <div className="flex-1">

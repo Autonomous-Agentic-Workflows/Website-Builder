@@ -44,7 +44,7 @@ export const Logo: React.FC<LogoProps> = ({
         {/* Emblem Mark */}
         <div className="relative w-11 h-11 md:w-12 md:h-12 flex-shrink-0 rounded-2xl bg-white/95 p-1 border border-slate-700/80 group-hover:border-[#38bdf8] transition-all duration-300 shadow-md flex items-center justify-center overflow-hidden">
           <img 
-            src="/208logo.svg" 
+            src="208logo.svg"
             alt="208 Fence and Gate Logo" 
             className="w-full h-full object-contain"
           />
@@ -72,7 +72,7 @@ export const Logo: React.FC<LogoProps> = ({
         className={`inline-flex items-center justify-center p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-300/40 shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 ${sizeStyles[size]} ${className}`}
       >
         <img 
-          src="/208logo.svg" 
+          src="208logo.svg"
           alt="208 Fence & Gate" 
           className="w-full h-auto object-contain drop-shadow-sm" 
         />
