@@ -6,7 +6,7 @@ This repository lives at `Autonomous-Agentic-Workflows/Website-Builder`.
 
 ## Quick start
 
-Prerequisites: Node.js 18+ or Bun, plus Firebase and Google Cloud projects if you want live backend and maps/AI features.
+Prerequisites: Node.js 20+ (CI builds with Node 20) or Bun, plus Firebase and Google Cloud projects if you want live backend and maps/AI features.
 
 ```bash
 git clone https://github.com/Autonomous-Agentic-Workflows/Website-Builder.git
@@ -18,7 +18,7 @@ npm run dev
 
 This repo keeps `bun.lock` but not `package-lock.json`; plain `npm install` can fail on current dependencies, so use `--legacy-peer-deps` with npm. If you use [Bun](https://bun.sh), `bun install` works too.
 
-`npm run dev` starts the Vite dev server on port 3000. `package.json` also defines `build`, `preview`, and `test`.
+`npm run dev` starts the Vite dev server on port 3000. It listens on **all network interfaces** (`host: '0.0.0.0'` in `vite.config.ts`), so other machines on your network can reach it. Run it only on a trusted network. `package.json` also defines `build`, `preview`, and `test`.
 
 ## Configuration
 
@@ -27,6 +27,8 @@ Copy `.env.example` and set the variable **names** below. Never commit the value
 | Name | Purpose |
 | --- | --- |
 | `GEMINI_API_KEY` | Google Gemini API key for the in-app assistant. Vite exposes it to the app as `process.env.API_KEY` (`services/geminiService.ts`, `vite.config.ts`). |
+
+**`GEMINI_API_KEY` and `GOOGLE_MAPS_PLATFORM_KEY` end up in the browser bundle.** `vite.config.ts` inlines both values into the client JavaScript at build time, so anyone who loads the site can read them. Use keys restricted to your HTTP referrers and the specific APIs, never an unrestricted or server-side key, and set budget alerts.
 | `GOOGLE_MAPS_PLATFORM_KEY` | Google Maps Platform key for the service-area map. |
 
 Firebase web credentials are read from `firebase-applet-config.json` (including the OAuth client id used by Google Workspace). Replace that file with your own Firebase project config for non-demo deployments; do not paste live keys into this README. Firestore rules live in `firestore.rules` and should be applied in the Firebase console or with the Firebase CLI.
@@ -76,6 +78,8 @@ npm run build
 ```
 
 Calculator coverage lives in `services/estimateCalculator.test.ts` and runs through Vitest (`vitest run`).
+
+CI (`.github/workflows/ci.yml`) installs with `npm install --legacy-peer-deps` on Node 20 and runs `npm run build`. The old App Pipeline caller to the private `central-actions` repo was removed in PR #4.
 
 Open a pull request against `main`. Do not commit `.env` or live API keys.
 
